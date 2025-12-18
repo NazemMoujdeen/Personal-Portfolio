@@ -1,5 +1,5 @@
 import Aurora from "./components/Aurora";
-import BlurText from "./components/TextAnimation"; 
+import BlurText from "./components/TextAnimation";
 
 function App() {
   return (
@@ -11,6 +11,29 @@ function App() {
         overflow: "hidden",
       }}
     >
+      {/* 1. Navigation Bar */}
+      <nav
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "60px",
+          backgroundColor: "black",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          zIndex: 10, // Ensures it stays above the Aurora background
+          borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+        }}
+      >
+        <div style={{ display: "flex", gap: "30px" }}>
+          <button className="nav-btn">About Me</button>
+          <button className="nav-btn">Experience</button>
+          <button className="nav-btn">Projects</button>
+          <button className="nav-btn">Contact Me</button>
+        </div>
+      </nav>
       {/* 1. Background Layer */}
       <div
         style={{
@@ -28,6 +51,7 @@ function App() {
           amplitude={1.2}
         />
       </div>
+      <div></div>
 
       {/* 2. Content Layer */}
       <div
@@ -47,7 +71,7 @@ function App() {
           style={{ fontSize: "4rem", fontWeight: "bold", marginBottom: "10px" }}
         >
           <BlurText
-            text="Nazem Moujdeen"
+            text="Nazem Moujdeen "
             delay={150}
             animateBy="words"
             direction="top"
@@ -57,7 +81,7 @@ function App() {
         {/* Animated Title */}
         <div style={{ fontSize: "1.5rem", marginBottom: "20px" }}>
           <BlurText
-            text="Full Stack Developer"
+            text="Aspiring Software engineer"
             delay={50}
             animateBy="letters"
             direction="bottom"
