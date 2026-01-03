@@ -1,107 +1,134 @@
 import Aurora from "./components/Aurora";
 import BlurText from "./components/TextAnimation";
+import "./App.css";
 
 function App() {
+  //makes the buttons smoothly scroll to section instead of jumping
+  const handleScroll = (e, id) => {
+    e.preventDefault(); // prevents the URL from changing
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start", // aligns the top of the section with the top of the container
+      });
+    }
+  };
   return (
-    <div
-      style={{
-        position: "relative",
-        width: "100vw",
-        height: "100vh",
-        overflow: "hidden",
-      }}
-    >
-      {/* 1. Navigation Bar */}
-      <nav
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "60px",
-          backgroundColor: "black",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          zIndex: 10, // Ensures it stays above the Aurora background
-          borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
-        }}
-      >
-        <div style={{ display: "flex", gap: "30px" }}>
-          <button className="nav-btn">About Me</button>
-          <button className="nav-btn">Experience</button>
-          <button className="nav-btn">Projects</button>
-          <button className="nav-btn">Contact Me</button>
+    <div className="app-container">
+      {/* Navigation bar */}
+      <nav className="navbar">
+        <div className="nav-links-container">
+          <a
+            href="#home"
+            onClick={(e) => handleScroll(e, "home")}
+            className="nav-btn"
+          >
+            Home
+          </a>
+          <a
+            href="#about"
+            onClick={(e) => handleScroll(e, "about")}
+            className="nav-btn"
+          >
+            About Me
+          </a>
+          <a
+            href="#experience"
+            onClick={(e) => handleScroll(e, "experience")}
+            className="nav-btn"
+          >
+            Experience
+          </a>
+          <a
+            href="#projects"
+            onClick={(e) => handleScroll(e, "projects")}
+            className="nav-btn"
+          >
+            Projects
+          </a>
+          <a
+            href="#contact"
+            onClick={(e) => handleScroll(e, "contact")}
+            className="nav-btn"
+          >
+            Contact Me
+          </a>
         </div>
       </nav>
-      {/* 1. Background Layer */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          zIndex: 0,
-        }}
-      >
+
+      {/* Background layer */}
+      <div className="background-layer">
         <Aurora
           colorStops={["#3A29FF", "#FF94B4", "#FF3232"]}
           speed={0.5}
           amplitude={1.2}
         />
       </div>
-      <div></div>
 
-      {/* 2. Content Layer */}
-      <div
-        style={{
-          position: "relative",
-          zIndex: 1,
-          color: "white",
-          textAlign: "center",
-          paddingTop: "20vh",
-          display: "flex", // Added flex to center content easily
-          flexDirection: "column",
-          alignItems: "center",
-        }}
-      >
-        {/* Animated Name */}
-        <div
-          style={{ fontSize: "4rem", fontWeight: "bold", marginBottom: "10px" }}
-        >
-          <BlurText
-            text="Nazem Moujdeen "
-            delay={150}
-            animateBy="words"
-            direction="top"
-          />
-        </div>
+      {/*Content sections */}
+      <div className="scroll-container">
+        <section id="home" className="full-screen-section">
+          <div className="home-content">
+            <div className="home-title">
+              <BlurText
+                text="Nazem Moujdeen"
+                delay={150}
+                animateBy="words"
+                direction="top"
+              />
+            </div>
 
-        {/* Animated Title */}
-        <div style={{ fontSize: "1.5rem", marginBottom: "20px" }}>
-          <BlurText
-            text="Aspiring Software engineer"
-            delay={50}
-            animateBy="letters"
-            direction="bottom"
-          />
-        </div>
+            <div className="home-subtitle">
+              <BlurText
+                text="Aspiring Software engineer"
+                delay={50}
+                animateBy="letters"
+                direction="bottom"
+              />
+            </div>
+          </div>
+        </section>
 
-        <button
-          style={{
-            marginTop: "20px",
-            padding: "10px 20px",
-            fontSize: "1rem",
-            cursor: "pointer",
-            background: "rgba(255, 255, 255, 0.1)", // Semi-transparent backing
-            border: "1px solid white",
-            color: "white",
-            borderRadius: "5px",
-          }}
-        >
-          View Projects
-        </button>
+        <section id="about" className="full-screen-section">
+          <h2>About Me</h2>
+          <p>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ab
+            inventore veniam nam provident incidunt officia cumque praesentium,
+            sunt corrupti accusantium sequi fuga consectetur velit. Nostrum
+            alias quibusdam dicta assumenda fugiat.
+          </p>
+        </section>
+
+        <section id="experience" className="full-screen-section">
+          <h2>Experience</h2>
+          <p>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Necessitatibus assumenda voluptates dolorum nemo possimus obcaecati
+            recusandae labore nostrum impedit dolore velit sunt autem iure,
+            molestias alias aliquid architecto. Sit, veniam?
+          </p>
+        </section>
+
+        <section id="projects" className="full-screen-section">
+          <h2>Projects</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius
+            dolorum iusto totam ipsam fugiat quasi et autem harum ea quos?
+            Fugit, nulla assumenda voluptate quidem aliquid iste labore saepe
+            eum.
+          </p>
+        </section>
+
+        <section id="contact" className="full-screen-section">
+          <h2>Contact Me</h2>
+          <p>
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nesciunt
+            aliquam laudantium, in odit dolor nisi sapiente. Et totam molestiae
+            magnam perferendis possimus, suscipit sed dicta ab ut doloribus
+            dolore error?
+          </p>
+        </section>
       </div>
     </div>
   );
